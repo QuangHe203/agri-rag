@@ -6,9 +6,8 @@ What it does
 2. For every question, runs the *real* retrieval + generation pipeline
    (:class:`RetrievalService` + :class:`RAGService`) to collect the generated
    answer and the retrieved contexts.
-3. Scores the run with RAGAS, using the project's own Gemini model as the
-   judge LLM and the ``AITeamVN/Vietnamese_Embedding`` model for the embedding
-   based metrics.
+3. Scores the run with RAGAS, using the project's configured Gemini models for
+   the judge LLM and embedding-based metrics.
 4. Prints the aggregate scores and writes a timestamped JSON + CSV report to
    ``eval/results/``.
 

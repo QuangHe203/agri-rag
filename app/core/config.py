@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     COLLECTION_NAME: str = "agriculture_knowledge"
 
     # Embedding
-    EMBEDDING_MODEL: str = "AITeamVN/Vietnamese_Embedding"
+    EMBEDDING_MODEL: str = Field(min_length=1)
     EMBEDDING_DEVICE: str = "cpu"
 
     # Chunking
@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     # LLM
     LLM_PROVIDER: str = "gemini"
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-3.8-flash"
+    GEMINI_MODEL: str = Field(min_length=1)
     LLM_TEMPERATURE: float = 0.1
     GEMINI_TIMEOUT_SECONDS: float = Field(default=120.0, gt=0)
     GEMINI_MAX_RETRIES: int = Field(default=1, ge=0)

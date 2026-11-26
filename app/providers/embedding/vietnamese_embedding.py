@@ -1,4 +1,4 @@
-"""Vietnamese embedding provider using AITeamVN/Vietnamese_Embedding via sentence-transformers."""
+"""Gemini embedding provider."""
 
 import time
 from typing import List
@@ -17,19 +17,16 @@ def get_embedding_model():
     if _embedding_model is None:
         settings = get_settings()
         logger.info(
-            "Loading embedding model: %s on device: %s",
+            "Loading Gemini embedding model: %s",
             settings.EMBEDDING_MODEL,
-            settings.EMBEDDING_DEVICE,
         )
-        from langchain_huggingface import HuggingFaceEmbeddings  # type: ignore
+        from langchain_google_genai import GoogleGenerativeAIEmbeddings  # type: ignore
 
-        _embedding_model = HuggingFaceEmbeddings(
-            model_name=settings.EMBEDDING_MODEL,
-            model_kwargs={"device": settings.EMBEDDING_DEVICE},
-            encode_kwargs={"normalize_embeddings": True, "batch_size": 16},
-            show_progress=True,
+        _embedding_model = GoogleGenerativeAIEmbeddings(
+            model=settings.EMBEDDING_MODEL,
+            google_api_key=settings.GEMINI_API_KEY,
         )
-        logger.info("Embedding model loaded successfully")
+        logger.info("Gemini embedding model initialized")
     return _embedding_model
 
 

@@ -8,8 +8,8 @@ services:
     environment:
       - APP_ENV=production
       - GEMINI_API_KEY=${GEMINI_API_KEY}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.8-flash}
-      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-AITeamVN/Vietnamese_Embedding}
+      - GEMINI_MODEL=${GEMINI_MODEL:?GEMINI_MODEL must be set in .env}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:?EMBEDDING_MODEL must be set in .env}
       - EMBEDDING_DEVICE=${EMBEDDING_DEVICE:-cpu}
       - CHUNK_SIZE=${CHUNK_SIZE:-800}
       - CHUNK_OVERLAP=${CHUNK_OVERLAP:-120}

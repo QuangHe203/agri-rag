@@ -1,6 +1,6 @@
 # Agriculture RAG Backend
 
-Backend RAG (Retrieval-Augmented Generation) hỏi đáp khuyến nông, xây dựng bằng FastAPI, ChromaDB và mô hình embedding tiếng Việt chạy local.
+Backend RAG (Retrieval-Augmented Generation) hỏi đáp khuyến nông, xây dựng bằng FastAPI, ChromaDB và Gemini embeddings.
 
 ---
 
@@ -12,7 +12,7 @@ Backend RAG (Retrieval-Augmented Generation) hỏi đáp khuyến nông, xây d�
 | Java | 11+ (bắt buộc cho OpenDataLoader PDF) |
 | pip | 23+ |
 
-> **Lưu ý GPU:** Mặc định embedding chạy trên CPU. Nếu có GPU, đổi `EMBEDDING_DEVICE=cuda` và cài `torch` phiên bản CUDA tương ứng.
+> **Lưu ý GPU:** Embedding dùng Gemini API; `EMBEDDING_DEVICE` chỉ áp dụng cho reranker local khi được bật.
 
 ---
 
@@ -120,7 +120,7 @@ Response mẫu:
       "excerpt": "Để phòng bệnh đạo ôn..."
     }
   ],
-  "model": "gemini-3.8-flash"
+  "model": "gemini-4-argon"
 }
 ```
 
